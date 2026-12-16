@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Menu 2026 – Recepten</title>
+<meta name="claude:search" content="Receptenwebsite met een Italiaans kerstmenu in vier gangen: voorgerecht, hoofdgerecht, bijgerecht en dessert. Kies een gerecht, stel het aantal personen in en de ingrediënten worden automatisch herberekend naast de instructies. Wijnrode achtergrond met saliegroene receptkaarten, geïnspireerd door een receptkaart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#8e1a1f; --wine-dark:#6e1216; --sage:#c3d1bd; --sage-light:#dbe5d6; --ink:#262626; --cream:#fbf8f2;
+    --serif:'Playfair Display','Didot','Bodoni MT',Georgia,serif; --sans:'Lato',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--wine);min-height:100vh;-webkit-font-smoothing:antialiased}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit}
+
+  /* ---------- Beginscherm ---------- */
+  .home{max-width:1100px;margin:0 auto;padding:56px 24px 72px}
+  .home header{text-align:center;color:#fff;margin-bottom:44px}
+  .home header .eyebrow{letter-spacing:.35em;text-transform:uppercase;font-size:.8rem;opacity:.8}
+  .home h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;margin:10px 0 12px}
+  .home header p{font-family:var(--serif);font-style:italic;font-size:1.2rem;opacity:.9}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+  .card{display:flex;flex-direction:column;text-align:left;background:var(--sage);border:0;border-radius:4px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s ease,box-shadow .25s ease;text-decoration:none;color:var(--ink)}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 16px 32px rgba(0,0,0,.35);outline:none}
+  .card .thumb{aspect-ratio:4/5;overflow:hidden;background:#ddd}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .card .body{padding:18px 20px 22px;flex:1;display:flex;flex-direction:column}
+  .card .course{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);font-weight:700}
+  .card h2{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;margin:6px 0 4px}
+  .card .sub{font-family:var(--serif);font-style:italic;font-size:1rem;color:#444}
+  .card .cta{margin-top:auto;padding-top:14px;font-size:.85rem;font-weight:700;color:var(--wine-dark)}
+
+  /* ---------- Receptpagina ---------- */
+  .recipe{display:none}
+  .recipe .topbar{padding:18px 24px;max-width:1100px;margin:0 auto}
+  .back{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:.9rem;transition:background .2s}
+  .back:hover{background:rgba(255,255,255,.15)}
+  .sheet{max-width:1100px;margin:0 auto 60px;background:var(--sage);border-radius:4px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
+  .hero{position:relative;overflow:hidden;background:#222;padding:24px 16px}
+  .hero::before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover no-repeat;filter:blur(28px) brightness(.75);transform:scale(1.1)}
+  .hero img{position:relative;display:block;margin:0 auto;width:auto;height:auto;max-width:100%;max-height:min(85vh,860px);object-fit:contain;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .titleblock{padding:34px 40px 10px;position:relative}
+  .titleblock .course{font-size:1.15rem;letter-spacing:.05em;color:#333}
+  .titleblock h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5.5vw,3.8rem);line-height:1.05;margin-top:2px}
+  .titleblock .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.15rem,2.6vw,1.6rem);color:#333;margin-top:4px}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .tag{background:var(--sage-light);border-radius:999px;padding:4px 12px;font-size:.82rem}
+  .meta{padding:6px 40px 0;font-size:.95rem;line-height:1.6}
+  .meta b{font-weight:700}
+
+  .servings{margin:22px 40px 8px;padding:16px 20px;background:var(--sage-light);border-radius:6px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  .servings label{font-weight:700}
+  .stepper{display:inline-flex;align-items:center;background:#fff;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+  .stepper button{width:40px;height:40px;border:0;background:transparent;font-size:1.4rem;color:var(--wine);border-radius:50%}
+  .stepper button:hover{background:rgba(142,26,31,.1)}
+  .stepper button:disabled{opacity:.3;cursor:default}
+  .stepper output{min-width:96px;text-align:center;font-weight:700}
+  .quick{display:flex;gap:6px;flex-wrap:wrap}
+  .quick button{border:1px solid rgba(0,0,0,.25);background:transparent;border-radius:999px;padding:6px 13px;font-size:.88rem}
+  .quick button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:#fff}
+
+  .cols{display:grid;grid-template-columns:minmax(240px,1fr) 2fr;gap:0 40px;padding:24px 40px 40px}
+  .cols h3{font-weight:700;font-size:1rem;margin-bottom:12px}
+  .ingredients ul{list-style:none}
+  .ingredients li{display:flex;gap:10px;padding:6px 0;font-size:.97rem;line-height:1.4;border-bottom:1px dotted rgba(0,0,0,.2)}
+  .ingredients li::before{content:"•";color:var(--wine)}
+  .ingredients .amt{font-weight:700;white-space:nowrap}
+  .instructions{border-left:2px solid var(--wine);padding-left:32px}
+  .instructions .lead{font-weight:700;margin:-2px 0 10px}
+  .instructions ol{list-style:none;counter-reset:s}
+  .instructions li{counter-increment:s;position:relative;padding-left:44px;margin-bottom:18px;line-height:1.6}
+  .instructions li::before{content:counter(s)".";position:absolute;left:0;top:0;font-family:var(--serif);font-weight:700;color:var(--wine);font-size:1.2rem}
+  .instructions li b.n{font-weight:700;background:rgba(255,255,255,.55);border-radius:3px;padding:0 3px;transition:background .3s}
+  .flash b.n{background:#fff3a8 !important}
+  .instructions h4{font-size:1rem;margin:20px 0 8px}
+  .note{margin-top:16px;font-size:.9rem;font-style:italic;color:#333}
+  .credits{padding:14px 40px 24px;font-size:.78rem;font-style:italic;color:#333}
+  .pager{display:flex;justify-content:space-between;gap:12px;max-width:1100px;margin:-30px auto 50px;padding:0 24px}
+  .pager button{background:transparent;border:1px solid rgba(255,255,255,.6);color:#fff;border-radius:999px;padding:8px 18px;font-size:.9rem}
+  .pager button:hover{background:rgba(255,255,255,.15)}
+
+  @media (max-width:760px){
+    .titleblock,.meta,.credits{padding-left:22px;padding-right:22px}
+    .servings{margin-left:22px;margin-right:22px}
+    .cols{grid-template-columns:1fr;padding:20px 22px 32px}
+    .instructions{border-left:0;border-top:2px solid var(--wine);padding:22px 0 0;margin-top:22px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<main id="home" class="home">
+  <header>
+    <div class="eyebrow">Christmas Menu</div>
+    <h1>Kies je gerecht</h1>
+    <p>Een Italiaans kerstmenu in vier gangen – 2026</p>
+  </header>
+  <div class="grid" id="grid"></div>
+</main>
+
+<main id="recipe" class="recipe"></main>
+
+<script>
+/* ============ DATA ============
+   Ingrediënt: a = hoeveelheid voor 4 personen, u = eenheid, t = tekst (of [enkelvoud, meervoud]),
+   s = afrondingsstap voor telbare dingen (standaard 0.25)
+   In instructies: {200|ml} wordt geschaald, {P} = aantal personen */
+const RECIPES = [
+ {
+  id:'voorgerecht', nr:'01', course:'Voorgerecht', title:'Mortadella-carpaccio', sub:'Met cranberry-gremolata en ricotta',
+  img:'images/mortadella.jpg', alt:'Mortadella-carpaccio met bietjes, ricotta en cranberry-gremolata',
+  tags:['Italiaans','Glutenvrij'],
+  gear:'mandoline & staafmixer met hakbakje',
+  times:[['Voorbereiding','15 min'],['Wachten','15 min'],['Totale tijd','30 min']],
+  credits:'Recepten Hester De Goede, fotografie Wout Hendrickx, styling, foodstyling Les Filles Rouges',
+  ing:[
+   {a:100,u:'ml',t:'wittewijnazijn'},
+   {a:50,u:'g',t:'suiker'},
+   {a:2,t:['rauw rood bietje','rauwe rode bietjes'],extra:', geschild, in flinterdunne plakjes (met mandoline)',s:1},
+   {a:10,u:'g',t:'platte peterselie, heel fijn gehakt'},
+   {a:0.3,t:['teen knoflook','tenen knoflook'],extra:', heel fijn gesneden',s:0.25,min:0.25},
+   {a:30,u:'g',t:'gedroogde cranberry’s, heel fijn gehakt'},
+   {a:2,t:['biocitroen (alleen de rasp)','biocitroenen (alleen de rasp)'],s:0.5,min:0.5},
+   {a:2,u:'el',t:'extra vierge olijfolie + extra om mee te besprenkelen'},
+   {a:200,u:'g',t:'ricotta'},
+   {a:12,t:'plakjes mortadella',s:1},
+   {a:50,u:'g',t:'pistachenoten, licht geroosterd, grof gehakt'}
+  ],
+  steps:[
+   'Breng de wittewijnazijn met {200|ml} water en de suiker aan de kook en laat de suiker helemaal oplossen. Doe de bietenplakjes in een vuurvaste kom en schenk het azijnmengsel erover. Laat ± 15 min. marineren.',
+   'Meng intussen voor de gremolata de peterselie, knoflook, cranberry’s en citroenrasp door de olijfolie. Breng op smaak met peper en zout.',
+   'Doe de ricotta in het hakbakje van de staafmixer en klop tot luchtige crème.',
+   'Drapeer de mortadella over {P} borden en verdeel de plakjes gemarineerde biet erover. Schep er dotjes luchtige ricotta en cranberry-gremolata op. Bestrooi met de pistache en besprenkel met extra olijfolie. Laat wat druppeltjes bietenvocht in de olijfolie vallen voor een extra feestelijk effect. Serveer direct.'
+  ]
+ },
+ {
+  id:'hoofdgerecht', nr:'02', course:'Hoofdgerecht', title:'Bistecca alla fiorentina', sub:'Met kappertjesboter',
+  img:'images/bistecca.jpg', alt:'Bistecca alla fiorentina met geroosterde venkel, rucola en kappertjesboter',
+  tags:['Italiaans','Glutenvrij'],
+  gear:'evt. ook nodig: kernthermometer',
+  times:[['Kooktijd','30 min'],['Totale tijd','30 min']],
+  credits:'Recepten, fotografie, styling, bereiding Studio Philippi',
+  ing:[
+   {a:600,u:'g',t:'venkel'},
+   {a:1000,u:'g',t:'T-bonesteak, op kamertemperatuur',round:50},
+   {a:1,u:'el',t:'kappertjes, grof gehakt'},
+   {a:2,t:['takje dragon','takjes dragon'],s:1},
+   {a:1,t:'handvol rucola',s:0.5,min:0.5},
+   {a:75,u:'g',t:'boter'},
+   {a:4,t:['teen knoflook','tenen knoflook'],s:1},
+   {a:5,u:'el',t:'olijfolie'}
+  ],
+  steps:[
+   'Verwarm de oven voor op 220°C. Snijd de venkel in partjes van 1 cm. Leg ze op de bakplaat en besprenkel met {3|el} olijfolie. Rooster de venkel in 12-15 min. beetgaar.',
+   'Wrijf intussen het vlees goed in met zout en royaal peper. Verhit in een ruime koekenpan {25|g} boter en {2|el} olijfolie. Bak het vlees in 3-4 min. per kant mooi bruin en vanbinnen rosé en sappig. Gebruik bij voorkeur een kernthermometer en gaar het vlees tot een kerntemperatuur van 48ºC. Laat het vlees verpakt in aluminiumfolie 5 min. rusten.',
+   'Kneus de knoflook met het lemmet van een mes of de deegroller. Voeg de kappertjes, dragon en gekneusde tenen knoflook toe aan het bakvet en bak 1 min. mee. Doe de resterende {50|g} boter erbij en laat smelten, roer met een spatel de aanbaksels los en roer tot een gladde, gesmolten boter.',
+   'Leg het vlees op een plank. Meng de rucola met de venkel en leg bij het vlees. Schenk een beetje van de boter over het vlees en serveer de rest apart erbij.'
+  ]
+ },
+ {
+  id:'bijgerecht', nr:'03', course:'Bijgerecht', title:'Polentafriet', sub:'Met tomaten-bonensalade',
+  img:'images/polentafriet.png', alt:'Polentafriet met salade van tomaat, witte bonen en kappertjes',
+  tags:['Italiaans'],
+  gear:null,
+  times:[['Kooktijd','45 min'],['Afkoelen/oven','1u20 min'],['Totale tijd','2u05 min']],
+  credits:'Recept, styling en bereiding: Janneke Philippi. Fotografie: Serge Philippi',
+  ing:[
+   {a:200,u:'g',t:'polenta'},
+   {a:2,t:['takje rozemarijn','takjes rozemarijn'],s:1},
+   {a:50,u:'g',t:'parmezaanse kaas, geraspt'},
+   {a:6,u:'el',t:'olijfolie extra vierge'},
+   {a:500,u:'g',t:'tomaten, in plakjes'},
+   {a:1,t:['rode ui','rode uien'],extra:', in halve ringen',s:0.5,min:0.5},
+   {a:1,t:['blik cannellinibonen (400 g)','blikken cannellinibonen (400 g)'],extra:', uitgelekt en afgespoeld',s:0.5,min:0.5},
+   {a:1,t:['bosje bladpeterselie','bosjes bladpeterselie'],extra:', grofgehakt',s:0.5,min:0.5},
+   {a:1,t:['citroen','citroenen'],extra:', in partjes',s:0.5,min:0.5},
+   {a:2,u:'tl',t:'kappertjes'}
+  ],
+  steps:[
+   'Breng in een pan met dikke bodem de polenta met {1000|ml} water aan de kook. Voeg de rozemarijn toe en kook de polenta 15 min. op laag vuur. Roer regelmatig. Neem de pan van het vuur en roer de parmezaanse kaas erdoor. Breng de polenta goed op smaak met zout en peper.',
+   'Spreid de polenta uit op een bakplaat of snijplank of in een grote ovenschaal bedekt met bakpapier. Strijk de polenta glad tot een dikte van 1 cm. Laat afkoelen tot kamertemperatuur en zet de polenta dan nog 30 min. in de koelkast om goed stevig te worden.',
+   'Verwarm de oven voor op 200ºC. Snijd de polenta in lange ‘frieten’ van 1×1 cm dik. Leg ze op een bakplaat met bakpapier en besprenkel met {2|el} olijfolie. Bak de polentafriet in de voorverwarmde oven in 30-35 min. goudgeel en krokant.',
+   'Maak intussen de salade: meng op een schaal voorzichtig de tomaat met de ui, de bonen en de peterselie. Knijp de helft van de citroenpartjes uit en klop kort met de resterende {4|el} olijfolie. Sprenkel over de salade. Bestrooi met de kappertjes, zout en peper naar smaak. Serveer de salade met de polentafriet en rest van de citroen.'
+  ]
+ },
+ {
+  id:'dessert', nr:'04', course:'Dessert', title:'Panna Cotta', sub:'Met witte chocolade en kokos',
+  img:'images/pannacotta.jpg', alt:'Panna cotta met witte chocoladesnippers en kokosflakes',
+  tags:['Italiaans'],
+  gear:null,
+  times:[['Voorbereiding','20 min'],['Kooktijd','30 min'],['Opstijven','4u'],['Totale tijd','4u25 min']],
+  credits:'Recepten, fotografie, styling en bereiding: Studio Philippi. Bewerking: Trudelies Schouten',
+  prep:'Voorbereiden: kan 1 dag van tevoren.*',
+  ing:[
+   {a:250,u:'ml',t:'slagroom'},
+   {a:250,u:'ml',t:'kokosmelk'},
+   {a:50,u:'g',t:'suiker'},
+   {a:3,t:['kardemompeul','kardemompeulen'],extra:', gekneusd',s:1},
+   {a:3,t:['blaadje witte gelatine','blaadjes witte gelatine'],s:1},
+   {a:200,u:'g',t:'witte chocolade'},
+   {a:2,u:'el',t:'kokosflakes'},
+   {a:0,t:'poedersuiker'},
+   {a:4,t:['puddingvormpje (inh. 175 ml), omgespoeld met koud water','puddingvormpjes (inh. 175 ml), omgespoeld met koud water'],label:'Ook nodig:',s:1,perPerson:true}
+  ],
+  steps:[
+   'Breng de slagroom met de kokosmelk, suiker en kardemompeulen tegen de kook. Draai het vuur laag en laat de kokosroom 15 min. trekken. Week intussen de blaadjes gelatine in een kom met ruim koud water.',
+   'Schenk de kokosroom door een zeef en doe terug in de pan. Hak {175|g} chocolade grof en laat op laag vuur al roerende in de kokosroom smelten. Neem de pan van het vuur en los de goed uitgeknepen gelatine al roerende op in de warme room.',
+   'Spoel de puddingvormpjes om met koud water, laat kort uitlekken, maar droog ze niet!',
+   'Schenk de room in de vormpjes en laat afkoelen tot kamertemperatuur. Zet de puddinkjes minstens 4 uur afgedekt in de koelkast om stevig te worden. Hak de laatste {25|g} chocolade tot mooie snippers en zet afgedekt weg tot gebruik.'
+  ],
+  steps2title:'Bereiden: begin 10 min. van tevoren.',
+  steps2:[
+   'Houd de vormpjes 20 tellen in heel heet water. Stort ze nu voorzichtig op {P} borden. Bestrooi ze met de chocoladesnippers en kokosflakes en met een laagje dons van poedersuiker.'
+  ],
+  note:'* Als je de puddinkjes 1 dag van tevoren maakt, stijft de massa nog beter op. Evt. kun je dan 1 blaadje gelatine minder gebruiken.'
+ }
+];
+
+/* ============ HULPFUNCTIES ============ */
+const BASE = 4, MIN = 1, MAX = 20;
+const nf = new Intl.NumberFormat('nl-BE',{maximumFractionDigits:1});
+const FR = {0.25:'¼',0.5:'½',0.75:'¾'};
+
+function countFmt(x){               // telbare hoeveelheden: 1, 1½, ¼ ...
+  const whole = Math.floor(x+1e-9), frac = +(x-whole).toFixed(2);
+  if (frac===0) return String(whole);
+  const f = FR[frac]; if (!f) return nf.format(x);
+  return (whole? whole:'') + f;
+}
+function qty(base,u,persons,o={}){
+  let v = base*persons/BASE;
+  if (u==='g' || u==='ml'){
+    const step = o.round || (v>=20?5:v>=5?1:0.5);
+    v = Math.max(step, Math.round(v/step)*step);
+    if (v>=1000){ const big = v/1000; return new Intl.NumberFormat('nl-BE',{maximumFractionDigits:2}).format(big)+(u==='g'?' kg':' l'); }
+    return nf.format(v)+' '+u;
+  }
+  const s = o.s || 0.25;
+  v = Math.max(o.min||s, Math.round(v/s)*s);
+  return countFmt(v)+(u?' '+u:'');
+}
+function pluralText(t,v){ return Array.isArray(t) ? (v<=1.001?t[0]:t[1]) : t; }
+function scaledValue(a,persons,o){ // alleen voor enkelvoud/meervoud
+  const s=o.s||0.25; return Math.max(o.min||s, Math.round(a*persons/BASE/s)*s);
+}
+function esc(s){return s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
+
+function renderIngredient(i,persons){
+  if (i.a===0) return `<li><span>${esc(i.t)}</span></li>`;
+  const q = qty(i.a,i.u,persons,i);
+  const val = i.u? 2 : scaledValue(i.a,persons,i);
+  const text = esc(pluralText(i.t,val)) + (i.extra? esc(i.extra):'');
+  return `<li><span>${i.label? esc(i.label)+' ':''}<span class="amt">${q}</span> ${text}</span></li>`;
+}
+function renderStep(s,persons){
+  return s.replace(/\{P\}/g,`<b class="n">${persons}</b>`)
+          .replace(/\{(\d+(?:\.\d+)?)\|([^}]+)\}/g,(m,a,u)=>`<b class="n">${qty(+a,u,persons)}</b>`);
+}
+function personsLabel(n){ return n+(n===1?' persoon':' personen'); }
+
+/* ============ BEGINSCHERM ============ */
+document.getElementById('grid').innerHTML = RECIPES.map(r=>`
+  <a class="card" href="#${r.id}">
+    <div class="thumb"><img src="${r.img}" alt="${esc(r.alt)}" loading="lazy"></div>
+    <div class="body">
+      <div class="course">${r.nr} · ${r.course}</div>
+      <h2>${r.title}</h2>
+      <div class="sub">${r.sub}</div>
+      <div class="cta">Bekijk recept →</div>
+    </div>
+  </a>`).join('');
+
+/* ============ RECEPTPAGINA ============ */
+let persons = BASE;
+const home = document.getElementById('home'), rec = document.getElementById('recipe');
+
+function renderRecipe(r){
+  const idx = RECIPES.indexOf(r), prev = RECIPES[idx-1], next = RECIPES[idx+1];
+  rec.innerHTML = `
+  <div class="topbar"><button class="back" id="back">← Alle gerechten</button></div>
+  <article class="sheet">
+    <div class="hero" style="--img:url('${r.img}')"><img src="${r.img}" alt="${esc(r.alt)}"></div>
+    <div class="titleblock">
+      <div class="course">${r.nr} - ${r.course}</div>
+      <h1>${r.title}</h1>
+      <div class="sub">${r.sub}</div>
+      <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>
+    <div class="meta">
+      ${r.gear?`<div><b>Kookgerei:</b> ${esc(r.gear)}</div>`:''}
+      <div>${r.times.map(([k,v])=>`${k}: ${v}`).join(' &nbsp;|&nbsp; ')}</div>
+    </div>
+
+    <div class="servings">
+      <label for="out">Voor hoeveel personen?</label>
+      <div class="stepper" role="group" aria-label="Aantal personen">
+        <button id="minus" aria-label="Minder personen">−</button>
+        <output id="out" aria-live="polite"></output>
+        <button id="plus" aria-label="Meer personen">+</button>
+      </div>
+      <div class="quick" id="quick">${[2,4,6,8,10].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
+    </div>
+
+    <div class="cols">
+      <section class="ingredients"><h3>Ingrediënten:</h3><ul id="ing"></ul></section>
+      <section class="instructions" id="instr"></section>
+    </div>
+    <div class="credits">${esc(r.credits)}</div>
+  </article>
+  <nav class="pager">
+    ${prev?`<button data-go="${prev.id}">← ${prev.title}</button>`:'<span></span>'}
+    ${next?`<button data-go="${next.id}">${next.title} →</button>`:'<span></span>'}
+  </nav>`;
+
+  const out = rec.querySelector('#out'), minus = rec.querySelector('#minus'), plus = rec.querySelector('#plus');
+  const ing = rec.querySelector('#ing'), instr = rec.querySelector('#instr');
+
+  function update(flash){
+    out.textContent = personsLabel(persons);
+    minus.disabled = persons<=MIN; plus.disabled = persons>=MAX;
+    rec.querySelectorAll('#quick button').forEach(b=>b.setAttribute('aria-pressed', +b.dataset.n===persons));
+    ing.innerHTML = r.ing.map(i=>renderIngredient(i,persons)).join('');
+    let h = '';
+    if (r.prep) h += `<p class="lead">${r.prep}</p>`;
+    h += `<ol>${r.steps.map(s=>`<li>${renderStep(s,persons)}</li>`).join('')}</ol>`;
+    if (r.steps2){ h += `<h4>${r.steps2title}</h4><ol>${r.steps2.map(s=>`<li>${renderStep(s,persons)}</li>`).join('')}</ol>`; }
+    if (r.note) h += `<p class="note">${r.note}</p>`;
+    instr.innerHTML = '<h3>Instructies:</h3>'+h;
+  }
+  minus.onclick=()=>{persons=Math.max(MIN,persons-1);update()};
+  plus.onclick=()=>{persons=Math.min(MAX,persons+1);update()};
+  rec.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>{persons=+b.dataset.n;update()});
+  rec.querySelector('#back').onclick=()=>{location.hash='start'};
+  rec.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+  update();
+}
+
+/* ============ ROUTER ============ */
+function route(){
+  const id = location.hash.replace(/^#/,'');
+  const r = RECIPES.find(x=>x.id===id);
+  if (r){
+    persons = BASE;                       // elk recept start op 4 personen
+    renderRecipe(r);
+    home.style.display='none'; rec.style.display='block';
+    document.title = r.title+' – Christmas Menu 2026';
+  } else {
+    rec.style.display='none'; home.style.display='block';
+    document.title = 'Christmas Menu 2026 – Recepten';
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
